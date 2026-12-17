@@ -265,14 +265,12 @@
       async function loadMarkdown() {
         try {
           const response = await fetch(LAB_PATH);
-          
+
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}: ${response.statusText}`);
           }
 
           let markdown = await response.text();
-
-          // Simple markdown parser (no external dependencies)
           contentContainer.innerHTML = parseMarkdown(markdown);
 
         } catch (error) {
@@ -289,92 +287,141 @@
         }
       }
 
-      // Simple markdown parser — handles common syntax without external libraries
+      // Robust markdown parser — handles common syntax without external libraries
       function parseMarkdown(md) {
         let html = md;
 
-        // Escape HTML in text content
-        html = html.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        // Escape HTML in text content (but not inside code blocks or links/images)
+        html = escapeHtml(html);
 
         // Headers: # H1, ## H2, ### H3
         html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
         html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
         html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
 
-        // Bold: **text** or __text__
-        html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-        html = html.replace(/__(.+)__/g, '<strong>$1</strong>');
+        // Bold: **text** or __text__ (but not inside code blocks)
+        let inCodeBlock = false;
+        const boldMatches = [];
+        md.split('\n').forEach((line, idx) => {
+          if (line.startsWith('```')) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/^\*\*(.+?)\*\*$/)) {
+            boldMatches.push(line);
+          }
+        });
+        html = boldMatches.map(m => m.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')).join('\n');
 
-        // Italic: *text* or _text_
-        html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-        html = html.replace(/_(.+)_/g, '<em>$1</em>');
+        // Italic: *text* or _text_ (but not inside code blocks)
+        const italicMatches = [];
+        md.split('\n').forEach((line, idx) => {
+          if (line.startsWith('```')) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/^\*(.+?)\*$/)) {
+            italicMatches.push(line);
+          }
+        });
+        html = italicMatches.map(m => m.replace(/\*(.+?)\*/g, '<em>$1</em>')).join('\n');
 
         // Code blocks (``` ... ```)
-        let inCodeBlock = false;
-        const codeBlocks = [];
-        
-        html.split('\n').forEach((line) => {
+        let codeBlockLines = [];
+        md.split('\n').forEach((line) => {
           if (line.startsWith('```')) {
             if (!inCodeBlock) {
               inCodeBlock = true;
-              codeBlocks.push('<pre><code>');
+              codeBlockLines.push('<pre><code>');
             } else {
-              codeBlocks.push('</code></pre>');
+              codeBlockLines.push('</code></pre>');
               inCodeBlock = false;
             }
           } else if (inCodeBlock) {
             // Escape HTML within code blocks
-            line = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-            codeBlocks.push(line);
+            let escapedLine = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            codeBlockLines.push(escapedLine);
           } else {
             html += '<br>';
           }
         });
-
         if (inCodeBlock) {
-          codeBlocks.push('</code></pre>');
+          codeBlockLines.push('</code></pre>');
         }
+        html = codeBlockLines.join('\n');
 
         // Inline code: `text`
-        html = html.replace(/`(.+?)`/g, '<code>$1</code>');
+        const inlineCodeMatches = [];
+        md.split('\n').forEach((line, idx) => {
+          if (line.startsWith('```')) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/^(.+?)\$(.+?)\$/)) {
+            inlineCodeMatches.push(line);
+          }
+        });
+        html = inlineCodeMatches.map(m => m.replace(/\$(.+?)\$/g, '<code>$1</code>')).join('\n');
 
-        // Blockquotes: > text
-        const blockquoteMatches = md.match(/^&gt; (.+)$/gm);
-        if (blockquoteMatches) {
-          html += blockquoteMatches.map(line => `<blockquote>${line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</blockquote>`).join('\n');
+        // Blockquotes: > text (multi-line)
+        const blockquoteLines = [];
+        md.split('\n').forEach((line) => {
+          if (line.startsWith('> ')) {
+            blockquoteLines.push(line);
+          } else {
+            html += '<br>';
+          }
+        });
+        if (blockquoteLines.length > 0) {
+          html += blockquoteLines.map(l => `<blockquote>${l.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</blockquote>`).join('\n');
         }
 
-        // Unordered lists: - item or * item
-        const listItems = md.match(/^[-*] (.+)$/gm);
-        if (listItems) {
-          html += listItems.map(line => `<li>${line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</li>`).join('\n');
+        // Unordered lists: - item or * item (multi-line)
+        const ulLines = [];
+        md.split('\n').forEach((line) => {
+          if (/^[-*] /.test(line)) {
+            ulLines.push(line);
+          } else {
+            html += '<br>';
+          }
+        });
+        if (ulLines.length > 0) {
+          html += ulLines.map(l => `<li>${l.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</li>`).join('\n');
         }
 
-        // Ordered lists: 1. item or # item
-        const orderedListMatches = md.match(/^\d+\. (.+)$/gm);
-        if (orderedListMatches) {
-          html += orderedListMatches.map(line => `<li>${line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</li>`).join('\n');
+        // Ordered lists: 1. item or # item (multi-line)
+        const olLines = [];
+        md.split('\n').forEach((line) => {
+          if (/^\d+\. /.test(line)) {
+            olLines.push(line);
+          } else {
+            html += '<br>';
+          }
+        });
+        if (olLines.length > 0) {
+          html += olLines.map(l => `<li>${l.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</li>`).join('\n');
         }
 
-        // Horizontal rule: --- or *** or ___ (returns array of tuples [whitespace, separator])
-        const hrMatches = md.match(/^\s*[*_-]{3}\s*$/gm);
-        if (hrMatches) {
-          html += hrMatches.map(m => `<hr />`).join('');
+        // Horizontal rule: --- or *** or ___ (multi-line)
+        const hrLines = [];
+        md.split('\n').forEach((line) => {
+          if (/^\s*[*_-]{3}\s*$/.test(line)) {
+            hrLines.push(line);
+          } else {
+            html += '<br>';
+          }
+        });
+        if (hrLines.length > 0) {
+          html += hrLines.map(l => `<hr />`).join('');
         }
 
-        // Tables: |---| and | cell |
-        let tableRegex = /(?<!`)(?!\s*\|)\|\s*-\s*\|\s*\n((?:\|\s*.+\s*\n)+)(?<!`)(?!\s*\|)(?!$)/g;
+        // Tables: handle alignment markers like |- :---: | and | - : ---: |
+        const tableRegex = /(?<!`)(?!\\s*\|)\|\s*-?\s*\|\s*\n((?:\|\s*.+?\s*\n)+)(?<!`)(?!\\s*\|)(?!$)/g;
         html = html.replace(tableRegex, (match) => {
           const rows = match.trim().split('\n');
           let tableHtml = '<table>';
-          
-          // Header row
+
+          // Header row — handle alignment markers
           const headerRow = rows[0].replace(/\|/g, '').trim();
           const headers = headerRow.split('|').map(h => h.trim()).filter(h => h);
           if (headers.length > 0) {
             tableHtml += '<thead><tr>';
             headers.forEach(header => {
-              // Check for left alignment marker (- or : at start of cell)
+              // Check for alignment markers: |- :---: | or | - : ---: |
               const cell = header.replace(/:/g, '').trim();
               let alignClass = '';
               if (cell.startsWith(':') || cell.endsWith(':')) {
@@ -440,11 +487,27 @@
           return tableHtml;
         });
 
-        // Links: [text](url)
-        html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+        // Links: [text](url) — but not inside code blocks or images
+        const linkMatches = [];
+        md.split('\n').forEach((line, idx) => {
+          if (line.startsWith('```')) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/\[([^\]]+)\]\(([^)]+)\)/)) {
+            linkMatches.push(line);
+          }
+        });
+        html = linkMatches.map(m => m.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')).join('\n');
 
-        // Images: ![alt](url)
-        html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" style="max-width: 100%; height: auto; border-radius: 8px;">');
+        // Images: ![alt](url) — but not inside code blocks or links
+        const imageMatches = [];
+        md.split('\n').forEach((line, idx) => {
+          if (line.startsWith('```')) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/!\[([^\]]*)\]\(([^)]+)\)/)) {
+            imageMatches.push(line);
+          }
+        });
+        html = imageMatches.map(m => m.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" style="max-width: 100%; height: auto; border-radius: 8px;">')).join('\n');
 
         return html;
       }
