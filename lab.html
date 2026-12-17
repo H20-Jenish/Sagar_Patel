@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Environment — H20-Jenish</title>
+  <meta name="description" content="Cybersecurity lab environment with hands-on security scenarios and practical investigations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Lab page specific styles */
+    .lab-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--spacing-lg) 0;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .lab-content h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: var(--spacing-lg);
+      color: var(--text-primary);
+    }
+
+    .lab-content h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-top: var(--spacing-2xl);
+      margin-bottom: var(--spacing-md);
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--accent-secondary);
+      padding-bottom: var(--spacing-sm);
+    }
+
+    .lab-content h3 {
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      margin-top: var(--spacing-xl);
+      margin-bottom: var(--spacing-md);
+      color: var(--text-primary);
+    }
+
+    .lab-content p {
+      margin-bottom: var(--spacing-md);
+      color: var(--text-secondary);
+    }
+
+    .lab-content ul,
+    .lab-content ol {
+      margin-bottom: var(--spacing-lg);
+      padding-left: var(--spacing-xl);
+      color: var(--text-secondary);
+    }
+
+    .lab-content li {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .lab-content code {
+      font-family: var(--font-mono);
+      background-color: rgba(148, 163, 184, 0.2);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .lab-content pre {
+      background-color: rgba(148, 163, 184, 0.1);
+      padding: var(--spacing-md) var(--spacing-lg);
+      border-radius: 12px;
+      overflow-x: auto;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .lab-content pre code {
+      background-color: transparent;
+      padding: 0;
+      font-size: 0.95rem;
+    }
+
+    .lab-content blockquote {
+      border-left: 4px solid var(--accent-secondary);
+      padding-left: var(--spacing-lg);
+      margin: var(--spacing-lg) 0;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .lab-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: var(--spacing-lg);
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .lab-content th {
+      background-color: rgba(6, 182, 212, 0.15);
+      color: var(--text-primary);
+      padding: var(--spacing-md) var(--spacing-lg);
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .lab-content td {
+      border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+      padding: var(--spacing-md) var(--spacing-lg);
+      color: var(--text-secondary);
+    }
+
+    .lab-content tr:last-child td {
+      border-bottom: none;
+    }
+
+    .lab-content a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .lab-content a:hover {
+      color: var(--accent-secondary);
+    }
+
+    /* Loading state */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .loading::after {
+      content: "";
+      width: 40px;
+      height: 40px;
+      margin-left: var(--spacing-md);
+      border-radius: 50%;
+      border: 3px solid rgba(6, 182, 212, 0.2);
+      border-top-color: var(--accent-primary);
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Error state */
+    .error {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: var(--spacing-3xl) var(--spacing-lg);
+    }
+
+    .error::after {
+      content: "⚠️";
+      margin-right: var(--spacing-md);
+    }
+
+    /* Section headers with colored badges */
+    .lab-content section {
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .lab-content .section-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .lab-content .section-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .lab-content .badge-beginner {
+      background-color: rgba(34, 197, 94, 0.2);
+      color: #10b981;
+    }
+
+    .lab-content .badge-intermediate {
+      background-color: rgba(251, 146, 60, 0.2);
+      color: #f59e0b;
+    }
+
+    .lab-content .badge-advanced {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" aria-label="Toggle dark mode">
+    <span class="theme-icon">🌓</span>
+  </button>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="nav">
+    <div class="container">
+      <a href="index.html" class="logo">Sagar Patel</a>
+      <ul class="nav-links">
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#expertise" class="nav-link">Expertise</a></li>
+        <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+        <li><a href="lab.html" class="nav-link active">Lab Environment</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="mobile-menu-btn" aria-label="Toggle menu">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress"><span></span></div>
+
+  <!-- Lab Content Container -->
+  <main class="lab-content" id="lab-content">
+    <div class="loading">Loading lab content...</div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <span>© 2026 H20-Jenish (Sagar Patel)</span>
+        <a href="index.html#home" class="back-to-top magnetic">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Cursor -->
+  <div class="cursor">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const LAB_PATH = "Lab_Environment/README.md";
+      const contentContainer = document.getElementById("lab-content");
+
+      async function loadMarkdown() {
+        try {
+          const response = await fetch(LAB_PATH);
+          
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+          }
+
+          let markdown = await response.text();
+
+          // Simple markdown parser (no external dependencies)
+          contentContainer.innerHTML = parseMarkdown(markdown);
+
+        } catch (error) {
+          console.error("Failed to load lab content:", error);
+          contentContainer.innerHTML = `
+            <div class="error">
+              <p>⚠️ Could not load lab content.</p>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: var(--spacing-md);">
+                Please check that the ${LAB_PATH} file exists in your Lab environment folder.<br/>
+                If you're viewing this locally, make sure the file path is correct.
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      // Simple markdown parser — handles common syntax without external libraries
+      function parseMarkdown(md) {
+        let html = md;
+
+        // Escape HTML in text content
+        html = html.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+        // Headers: # H1, ## H2, ### H3
+        html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+        html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+        html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+
+        // Bold: **text** or __text__
+        html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/__(.+)__/g, '<strong>$1</strong>');
+
+        // Italic: *text* or _text_
+        html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+        html = html.replace(/_(.+)_/g, '<em>$1</em>');
+
+        // Code blocks (``` ... ```)
+        let inCodeBlock = false;
+        const codeBlocks = [];
+        
+        html.split('\n').forEach((line) => {
+          if (line.startsWith('```')) {
+            if (!inCodeBlock) {
+              inCodeBlock = true;
+              codeBlocks.push('<pre><code>');
+            } else {
+              codeBlocks.push('</code></pre>');
+              inCodeBlock = false;
+            }
+          } else if (inCodeBlock) {
+            // Escape HTML within code blocks
+            line = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            codeBlocks.push(line);
+          } else {
+            html += '<br>';
+          }
+        });
+
+        if (inCodeBlock) {
+          codeBlocks.push('</code></pre>');
+        }
+
+        // Inline code: `text`
+        html = html.replace(/`(.+?)`/g, '<code>$1</code>');
+
+        // Blockquotes: > text
+        const blockquoteMatches = md.match(/^&gt; (.+)$/gm);
+        if (blockquoteMatches) {
+          html += blockquoteMatches.map(line => `<blockquote>${line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</blockquote>`).join('\n');
+        }
+
+        // Unordered lists: - item or * item
+        const listItems = md.match(/^[-*] (.+)$/gm);
+        if (listItems) {
+          html += listItems.map(line => `<li>${line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</li>`).join('\n');
+        }
+
+        // Ordered lists: 1. item or # item
+        const orderedListMatches = md.match(/^\d+\. (.+)$/gm);
+        if (orderedListMatches) {
+          html += orderedListMatches.map(line => `<li>${line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</li>`).join('\n');
+        }
+
+        // Horizontal rule: --- or *** or ___ (returns array of tuples [whitespace, separator])
+        const hrMatches = md.match(/^\s*[*_-]{3}\s*$/gm);
+        if (hrMatches) {
+          html += hrMatches.map(m => `<hr />`).join('');
+        }
+
+        // Tables: |---| and | cell |
+        let tableRegex = /(?<!`)(?!\s*\|)\|\s*-\s*\|\s*\n((?:\|\s*.+\s*\n)+)(?<!`)(?!\s*\|)(?!$)/g;
+        html = html.replace(tableRegex, (match) => {
+          const rows = match.trim().split('\n');
+          let tableHtml = '<table>';
+          
+          // Header row
+          const headerRow = rows[0].replace(/\|/g, '').trim();
+          const headers = headerRow.split('|').map(h => h.trim()).filter(h => h);
+          if (headers.length > 0) {
+            tableHtml += '<thead><tr>';
+            headers.forEach(header => {
+              // Check for left alignment marker (- or : at start of cell)
+              const cell = header.replace(/:/g, '').trim();
+              let alignClass = '';
+              if (cell.startsWith(':') || cell.endsWith(':')) {
+                alignClass = 'text-center';
+                cell = cell.slice(1).trim();
+              } else if (cell.startsWith('|:') || cell.endsWith(':|')) {
+                alignClass = 'text-right';
+                cell = cell.replace(':', '').trim();
+              }
+              tableHtml += `<th class="${alignClass}">${escapeHtml(cell)}</th>`;
+            });
+            tableHtml += '</tr></thead>';
+
+            // Data rows
+            const dataRows = rows.slice(1);
+            if (dataRows.length > 0) {
+              tableHtml += '<tbody>';
+              dataRows.forEach(row => {
+                const cells = row.replace(/\|/g, '').trim().split('|').map(c => c.trim()).filter(c => c);
+                let trHtml = '<tr>';
+                cells.forEach(cell => {
+                  let tdClass = '';
+                  if (cell.startsWith(':') || cell.endsWith(':')) {
+                    tdClass = 'text-center';
+                    cell = cell.slice(1).trim();
+                  } else if (cell.startsWith('|:') || cell.endsWith(':|')) {
+                    tdClass = 'text-right';
+                    cell = cell.replace(':', '').trim();
+                  }
+                  trHtml += `<td class="${tdClass}">${escapeHtml(cell)}</td>`;
+                });
+                tableHtml += trHtml + '</tr>';
+              });
+              tableHtml += '</tbody>';
+            }
+
+          } else {
+            // Table without header — treat as data rows only
+            const dataRows = rows.slice(1);
+            if (dataRows.length > 0) {
+              tableHtml += '<tbody>';
+              dataRows.forEach(row => {
+                const cells = row.replace(/\|/g, '').trim().split('|').map(c => c.trim()).filter(c => c);
+                let trHtml = '<tr>';
+                cells.forEach(cell => {
+                  let tdClass = '';
+                  if (cell.startsWith(':') || cell.endsWith(':')) {
+                    tdClass = 'text-center';
+                    cell = cell.slice(1).trim();
+                  } else if (cell.startsWith('|:') || cell.endsWith(':|')) {
+                    tdClass = 'text-right';
+                    cell = cell.replace(':', '').trim();
+                  }
+                  trHtml += `<td class="${tdClass}">${escapeHtml(cell)}</td>`;
+                });
+                tableHtml += trHtml + '</tr>';
+              });
+              tableHtml += '</tbody>';
+            }
+          }
+
+          tableHtml += '</table>';
+          return tableHtml;
+        });
+
+        // Links: [text](url)
+        html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+
+        // Images: ![alt](url)
+        html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" style="max-width: 100%; height: auto; border-radius: 8px;">');
+
+        return html;
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Load content when page is ready
+      window.addEventListener('load', loadMarkdown);
+
+    })();
+  </script>
+
+</body>
+</html>
