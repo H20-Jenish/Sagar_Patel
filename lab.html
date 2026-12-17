@@ -259,18 +259,14 @@
     (() => {
       "use strict";
 
-      const LAB_PATH = "https://raw.githubusercontent.com/H20-Jenish/Sagar_Patel/main/Lab_Environment/README.md";
+      // Embedded markdown content for GitHub Pages (no external fetch needed)
+      const MARKDOWN_CONTENT = `""" + escaped_markdown + """`;
+
       const contentContainer = document.getElementById("lab-content");
 
       async function loadMarkdown() {
         try {
-          const response = await fetch(LAB_PATH);
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-          }
-
-          let markdown = await response.text();
+          let markdown = MARKDOWN_CONTENT;
           contentContainer.innerHTML = parseMarkdown(markdown);
 
         } catch (error) {
