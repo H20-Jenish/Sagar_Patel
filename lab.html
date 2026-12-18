@@ -4810,17 +4810,19 @@
 
       async function loadMarkdown() {
               try {
-                contentContainer.innerHTML = parseMarkdown(MARKDOWN_CONTENT);
-                // Add TOC after the overview section
-                addTOC();
-                // Smooth scroll for anchor links
-                document.querySelectorAll("h1[id]").forEach((h1) => {
-                  h1.style.cursor = "pointer";
-                  h1.addEventListener("click", () => {
-                    const id = h1.id;
-                    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  });
-                });
+                // Content is being updated - show coming soon message
+                contentContainer.innerHTML = `
+                  <div style="text-align: center; padding: 60px 20px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">🛠️</div>
+                    <h1 style="margin-bottom: 10px;">Lab Environment</h1>
+                    <p style="font-size: 1.25rem; color: var(--text-muted);">
+                      Content will be updated soon
+                    </p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 20px;">
+                      Our cybersecurity lab documentation is being prepared and will be available shortly.
+                    </p>
+                  </div>
+                `;
               } catch (error) {
                 console.error("Failed to load lab content:", error);
                 contentContainer.innerHTML = '<div class="error"><p>⚠️ Could not load lab content.</p></div>';
