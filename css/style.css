@@ -381,6 +381,25 @@ p { color: var(--text-secondary); }
   border-color: rgba(255, 255, 255, 0.2);
 }
 
+/* Make Lab Environment button more prominent */
+.btn-secondary.btn-lab {
+  background: var(--accent-primary);
+  color: #061114;
+  border-color: var(--accent-primary);
+}
+
+[data-theme="dark"] .btn-secondary.btn-lab {
+  background: var(--accent-primary);
+  color: #061114;
+  border-color: var(--accent-primary);
+}
+
+.btn-secondary.btn-lab:hover {
+  background: var(--accent-primary-hover, var(--accent-primary));
+  border-color: var(--accent-primary-hover, var(--accent-primary));
+  transform: translateY(-2px);
+}
+
 .btn-secondary:hover {
   background: rgba(255, 255, 255, 0.2);
   transform: translateY(-2px);
