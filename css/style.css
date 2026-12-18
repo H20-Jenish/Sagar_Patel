@@ -355,6 +355,7 @@ p { color: var(--text-secondary); }
   border-radius: 999px;
   cursor: pointer;
   max-width: 320px;
+  box-sizing: border-box;
   transition: all var(--transition-base);
 }
 
