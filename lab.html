@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    /* Lab page specific styles */
     .lab-content {
       max-width: 900px;
       margin: 0 auto;
@@ -124,7 +123,6 @@
       color: var(--accent-secondary);
     }
 
-    /* Loading state */
     .loading {
       display: flex;
       align-items: center;
@@ -149,7 +147,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Error state */
     .error {
       display: flex;
       align-items: center;
@@ -166,7 +163,6 @@
       margin-right: var(--spacing-md);
     }
 
-    /* Section headers with colored badges */
     .lab-content section {
       margin-bottom: var(--spacing-2xl);
     }
@@ -204,12 +200,10 @@
   </style>
 </head>
 <body>
-  <!-- Theme Toggle -->
   <button class="theme-toggle" aria-label="Toggle dark mode">
     <span class="theme-icon">🌓</span>
   </button>
 
-  <!-- Navigation -->
   <nav class="navbar" id="nav">
     <div class="container">
       <a href="index.html" class="logo">Sagar Patel</a>
@@ -228,15 +222,12 @@
     </div>
   </nav>
 
-  <!-- Scroll Progress -->
   <div class="scroll-progress"><span></span></div>
 
-  <!-- Lab Content Container -->
   <main class="lab-content" id="lab-content">
     <div class="loading">Loading lab content...</div>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
@@ -246,19 +237,16 @@
     </div>
   </footer>
 
-  <!-- Custom Cursor -->
   <div class="cursor">
     <div class="cursor__dot"></div>
     <div class="cursor__ring"></div>
   </div>
 
-  <!-- Scripts -->
   <script src="js/main.js"></script>
   <script>
     (() => {
       "use strict";
 
-      // Embedded markdown content for GitHub Pages (no external fetch needed)
       const MARKDOWN_CONTENT = `# 🏢 Lab Environment Overview
 
 My virtual cybersecurity lab is designed to simulate an enterprise network environment for hands-on cybersecurity learning and security investigations.
@@ -366,21 +354,21 @@ Your objective is to perform network reconnaissance and identify potential secur
 
 ### Discover Active Hosts
 
-```bash
+\`\`\`bash
 nmap -sn 192.168.10.0/24
-```
+\`\`\`
 
 ### Identify Open Ports and Services
 
-```bash
+\`\`\`bash
 nmap -sV 192.168.10.20
-```
+\`\`\`
 
 ### Scan Specific Ports
 
-```bash
+\`\`\`bash
 nmap -p 21,22,80,443,445,3389 192.168.10.20
-```
+\`\`\`
 
 Replace the example addresses with your authorized lab network addresses.
 
@@ -509,15 +497,15 @@ A domain user reports being unable to log in because their Active Directory acco
 
 ### Identify Locked Accounts
 
-```powershell
+\`\`\`powershell
 Search-ADAccount -LockedOut
-```
+\`\`\`
 
 ### Review Domain Password Policy
 
-```powershell
+\`\`\`powershell
 Get-ADDefaultDomainPasswordPolicy
-```
+\`\`\`
 
 ## 📸 GitHub Evidence
 
@@ -579,27 +567,27 @@ You are investigating network communication between two systems to understand no
 
 ### DNS Traffic
 
-```text
+\`\`\`text
 dns
-```
+\`\`\`
 
 ### TCP Traffic
 
-```text
+\`\`\`text
 tcp
-```
+\`\`\`
 
 ### SSH Traffic
 
-```text
+\`\`\`text
 tcp.port == 22
-```
+\`\`\`
 
 ### TCP SYN Packets
 
-```text
+\`\`\`text
 tcp.flags.syn == 1
-```
+\`\`\`
 
 ## 📸 GitHub Evidence
 
@@ -778,9 +766,9 @@ A SOC analyst receives an alert related to unusual PowerShell activity on a Wind
 
 ## 💻 Example PowerShell Command
 
-```powershell
+\`\`\`powershell
 Get-Process | Select-Object -First 10
-```
+\`\`\`
 
 ## 📊 Important Event IDs
 
@@ -848,15 +836,15 @@ An organization wants to review its Active Directory security configuration to i
 
 ### Review Domain Administrators
 
-```powershell
+\`\`\`powershell
 Get-ADGroupMember "Domain Admins"
-```
+\`\`\`
 
 ### Review User Account Status
 
-```powershell
+\`\`\`powershell
 Get-ADUser -Filter * -Properties Enabled | Select-Object Name, Enabled
-```
+\`\`\`
 
 ## 📸 GitHub Evidence
 
@@ -919,21 +907,21 @@ An organization has deployed a web server within its DMZ. Your responsibility is
 
 ### Identify Web Services
 
-```bash
+\`\`\`bash
 nmap -sV -p 80,443 192.168.20.10
-```
+\`\`\`
 
 ### Review HTTP Headers
 
-```bash
+\`\`\`bash
 curl -I http://192.168.20.10
-```
+\`\`\`
 
 ### Basic Web Server Assessment
 
-```bash
+\`\`\`bash
 nikto -h http://192.168.20.10
-```
+\`\`\`
 
 Use these commands only against authorized lab systems.
 
@@ -997,15 +985,15 @@ An Ubuntu server experiences repeated unsuccessful SSH authentication attempts. 
 
 ### Review SSH Logs
 
-```bash
+\`\`\`bash
 sudo journalctl -u ssh
-```
+\`\`\`
 
 ### Check Fail2ban Status
 
-```bash
+\`\`\`bash
 sudo fail2ban-client status sshd
-```
+\`\`\`
 
 ## 📸 GitHub Evidence
 
@@ -1151,7 +1139,7 @@ A security monitoring system reports suspicious authentication activity originat
 
 The repository is organized into separate directories for each cybersecurity scenario.
 
-```text
+\`\`\`text
 Lab_Environment_Overview/
 │
 ├── README.md
@@ -1206,7 +1194,7 @@ Lab_Environment_Overview/
     ├── README.md
     ├── screenshots/
     └── incident-report.md
-```
+\`\`\`
 
 ---
 
@@ -1261,4 +1249,240 @@ This repository documents my ongoing cybersecurity learning journey through prac
 
 My objective is to demonstrate practical cybersecurity knowledge and build a professional portfolio supporting my transition into cybersecurity.
 
-**Thank you for visiting my cybersecurity lab portfolio!**
+**Thank you for visiting my cybersecurity lab portfolio!**`;
+
+      const contentContainer = document.getElementById("lab-content");
+
+      async function loadMarkdown() {
+        try {
+          const markdown = MARKDOWN_CONTENT;
+          contentContainer.innerHTML = parseMarkdown(markdown);
+        } catch (error) {
+          console.error("Failed to load lab content:", error);
+          contentContainer.innerHTML = `
+            <div class="error">
+              <p>⚠️ Could not load lab content.</p>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: var(--spacing-md);">
+                Please check that the Lab_Environment/README.md file exists.<br/>
+                If you're viewing this locally, make sure the file path is correct.
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      function parseMarkdown(md) {
+        let html = md;
+        html = escapeHtml(html);
+        html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+        html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+        html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+
+        let inCodeBlock = false;
+        const boldMatches = [];
+        md.split("\n").forEach((line) => {
+          if (line.startsWith("\`\`\`")) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/^\*\*(.+?)\*\*$/)) {
+            boldMatches.push(line);
+          }
+        });
+        html = boldMatches.map((m) => m.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")).join("\n");
+
+        const italicMatches = [];
+        md.split("\n").forEach((line) => {
+          if (line.startsWith("\`\`\`")) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/^\*(.+?)\*$/)) {
+            italicMatches.push(line);
+          }
+        });
+        html = italicMatches.map((m) => m.replace(/\*(.+?)\*/g, "<em>$1</em>")).join("\n");
+
+        let codeBlockLines = [];
+        inCodeBlock = false;
+        md.split("\n").forEach((line) => {
+          if (line.startsWith("\`\`\`")) {
+            if (!inCodeBlock) {
+              inCodeBlock = true;
+              codeBlockLines.push("<pre><code>");
+            } else {
+              codeBlockLines.push("</code></pre>");
+              inCodeBlock = false;
+            }
+          } else if (inCodeBlock) {
+            let escapedLine = line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            codeBlockLines.push(escapedLine);
+          } else {
+            html += "<br>";
+          }
+        });
+        if (inCodeBlock) {
+          codeBlockLines.push("</code></pre>");
+        }
+        html = codeBlockLines.join("\n");
+
+        const inlineCodeMatches = [];
+        inCodeBlock = false;
+        md.split("\n").forEach((line) => {
+          if (line.startsWith("\`\`\`")) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/^(.+?)\`(.+?)\`$/)) {
+            inlineCodeMatches.push(line);
+          }
+        });
+        html = inlineCodeMatches.map((m) => m.replace(/`(.+?)`/g, "<code>$1</code>")).join("\n");
+
+        const blockquoteLines = [];
+        md.split("\n").forEach((line) => {
+          if (line.startsWith("> ")) {
+            blockquoteLines.push(line);
+          } else {
+            html += "<br>";
+          }
+        });
+        if (blockquoteLines.length > 0) {
+          html += blockquoteLines.map((l) => `<blockquote>${l.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")}</blockquote>`).join("\n");
+        }
+
+        const ulLines = [];
+        md.split("\n").forEach((line) => {
+          if (/^[-*] /.test(line)) {
+            ulLines.push(line);
+          } else {
+            html += "<br>";
+          }
+        });
+        if (ulLines.length > 0) {
+          html += ulLines.map((l) => `<li>${l.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")}</li>`).join("\n");
+        }
+
+        const olLines = [];
+        md.split("\n").forEach((line) => {
+          if (/^\d+\. /.test(line)) {
+            olLines.push(line);
+          } else {
+            html += "<br>";
+          }
+        });
+        if (olLines.length > 0) {
+          html += olLines.map((l) => `<li>${l.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")}</li>`).join("\n");
+        }
+
+        const hrLines = [];
+        md.split("\n").forEach((line) => {
+          if (/^\s*[*_-]{3}\s*$/.test(line)) {
+            hrLines.push(line);
+          } else {
+            html += "<br>";
+          }
+        });
+        if (hrLines.length > 0) {
+          html += hrLines.map((l) => "<hr />").join("");
+        }
+
+        const tableRegex = /(?<!`)(?!\\s*\\|)\\|\\s*-?\\s*\\|\\s*\\n((?:\\|\\s*.+?\\s*\\n)+)(?<!`)(?!\\s*\\|)(?!$)/g;
+        html = html.replace(tableRegex, (match) => {
+          const rows = match.trim().split("\n");
+          let tableHtml = "<table>";
+          const headerRow = rows[0].replace(/\|/g, "").trim();
+          const headers = headerRow.split("|").map((h) => h.trim()).filter((h) => h);
+          if (headers.length > 0) {
+            tableHtml += "<thead><tr>";
+            headers.forEach((header) => {
+              const cell = header.replace(/:/g, "").trim();
+              let alignClass = "";
+              if (cell.startsWith(":") || cell.endsWith(":")) {
+                alignClass = "text-center";
+                cell = cell.slice(1).trim();
+              } else if (cell.startsWith("|:") || cell.endsWith(":|")) {
+                alignClass = "text-right";
+                cell = cell.replace(":", "").trim();
+              }
+              tableHtml += `<th class="${alignClass}">${escapeHtml(cell)}</th>`;
+            });
+            tableHtml += "</tr></thead>";
+            const dataRows = rows.slice(1);
+            if (dataRows.length > 0) {
+              tableHtml += "<tbody>";
+              dataRows.forEach((row) => {
+                const cells = row.replace(/\|/g, "").trim().split("|").map((c) => c.trim()).filter((c) => c);
+                let trHtml = "<tr>";
+                cells.forEach((cell) => {
+                  let tdClass = "";
+                  if (cell.startsWith(":") || cell.endsWith(":")) {
+                    tdClass = "text-center";
+                    cell = cell.slice(1).trim();
+                  } else if (cell.startsWith("|:") || cell.endsWith(":|")) {
+                    tdClass = "text-right";
+                    cell = cell.replace(":", "").trim();
+                  }
+                  trHtml += `<td class="${tdClass}">${escapeHtml(cell)}</td>`;
+                });
+                tableHtml += trHtml + "</tr>";
+              });
+              tableHtml += "</tbody>";
+            }
+          } else {
+            const dataRows = rows.slice(1);
+            if (dataRows.length > 0) {
+              tableHtml += "<tbody>";
+              dataRows.forEach((row) => {
+                const cells = row.replace(/\|/g, "").trim().split("|").map((c) => c.trim()).filter((c) => c);
+                let trHtml = "<tr>";
+                cells.forEach((cell) => {
+                  let tdClass = "";
+                  if (cell.startsWith(":") || cell.endsWith(":")) {
+                    tdClass = "text-center";
+                    cell = cell.slice(1).trim();
+                  } else if (cell.startsWith("|:") || cell.endsWith(":|")) {
+                    tdClass = "text-right";
+                    cell = cell.replace(":", "").trim();
+                  }
+                  trHtml += `<td class="${tdClass}">${escapeHtml(cell)}</td>`;
+                });
+                tableHtml += trHtml + "</tr>";
+              });
+              tableHtml += "</tbody>";
+            }
+          }
+          tableHtml += "</table>";
+          return tableHtml;
+        });
+
+        const linkMatches = [];
+        inCodeBlock = false;
+        md.split("\n").forEach((line) => {
+          if (line.startsWith("\`\`\`")) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/\[([^\]]+)\]\(([^)]+)\)/)) {
+            linkMatches.push(line);
+          }
+        });
+        html = linkMatches.map((m) => m.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')).join("\n");
+
+        const imageMatches = [];
+        inCodeBlock = false;
+        md.split("\n").forEach((line) => {
+          if (line.startsWith("\`\`\`")) {
+            inCodeBlock = !inCodeBlock;
+          } else if (!inCodeBlock && line.match(/!\[([^\]]*)\]\(([^)]+)\)/)) {
+            imageMatches.push(line);
+          }
+        });
+        html = imageMatches.map((m) => m.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" style="max-width: 100%; height: auto; border-radius: 8px;">')).join("\n");
+
+        return html;
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      window.addEventListener("load", loadMarkdown);
+    })();
+  </script>
+</body>
+</html>
