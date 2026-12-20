@@ -21,7 +21,7 @@ This environment is architected based on the **[Mini-lab](https://github.com/H20
 ### 📋 Topology Components & IP Ranges
 | Component | Role / Zone | IP Address | Subnet |
 |-----------|-------------|------------|--------|
-| Kali Linux | Attacker / Pentest Station | External IP | External IP (Attacker Network) |
+| Kali Linux | Attacker / Pentest Station | External IP | External IP |
 | IIS Server | Web Server / DMZ | `192.168.50.11` | `192.168.50.0/24` (DMZ_ZONE) |
 | VLPE Server | Vulnerable Web Server / DMZ | `192.168.50.101` | `192.168.50.0/24` (DMZ_ZONE) |
 | AD_SRV | Domain Controller / Admin Zone | `192.168.20.11` | `192.168.20.0/24` (AD_ZONE) |
@@ -29,7 +29,7 @@ This environment is architected based on the **[Mini-lab](https://github.com/H20
 | SOC-WZH | Security Operations Workstation | `192.168.130.11` | `192.168.130.0/24` (SOC_ZONE) |
 | fw.rudrait.arc | Firewall / Gateway | N/A | Segments: DMZ, ADMIN, SOC Zones |
 
-> **Note:** All network segments are isolated within VMware Workstation Pro using NAT/Bridged configurations as defined in the [Mini-lab repository](https://github.com/H20-Jenish/Mini-lab).
+> **Note:** All network segments are isolated within VMware Workstation using VMnet configurations as defined in the [Mini-lab repository](https://github.com/H20-Jenish/Mini-lab).
 
 ## 🎯 Lab Objectives
 The primary objectives of this cybersecurity lab are to:
@@ -74,80 +74,6 @@ The primary objectives of this cybersecurity lab are to:
 | 12 | Simulated Security Incident Investigation | Wazuh, Wireshark, Windows Logs | Intermediate | 4–6 Hours |
 
 *Estimated times assume the virtual infrastructure is already configured.*
-# 📂 GitHub Repository Structure
-
-The repository is organized into separate directories for each cybersecurity scenario.
-
-```text
-Lab_Environment_Overview/
-│
-├── README.md
-│
-├── 01-Network-Reconnaissance/
-│   ├── README.md
-│   ├── screenshots/
-│   └── findings.md
-│
-├── 02-Windows-Login-Detection/
-│   ├── README.md
-│   ├── screenshots/
-│   └── investigation.md
-│
-├── 03-AD-Account-Lockout/
-│   ├── README.md
-│   └── screenshots/
-│
-├── 04-Network-Traffic-Analysis/
-│   ├── README.md
-│   └── screenshots/
-│
-├── 05-Firewall-Segmentation/
-│   ├── README.md
-│   └── screenshots/
-│
-├── 06-Vulnerability-Management/
-│   ├── README.md
-│   └── remediation.md
-│
-├── 07-PowerShell-Detection/
-│   ├── README.md
-│   └── screenshots/
-│
-├── 08-AD-Security-Auditing/
-│   ├── README.md
-│   └── findings.md
-│
-├── 09-DMZ-Security/
-│   ├── README.md
-│   └── screenshots/
-│
-├── 10-SSH-Security/
-│   ├── README.md
-│   └── screenshots/
-│
-├── 11-Endpoint-Hardening/
-│   ├── README.md
-│   └── checklist.md
-│
-└── 12-Incident-Response/
-    ├── README.md
-    ├── screenshots/
-    └── incident-report.md
-```
-
----
-
-# ⭐ Recommended Projects for Career Transition
-
-Based on my professional experience in Windows endpoint support, enterprise IT infrastructure, and healthcare technology, I am prioritizing the following cybersecurity projects.
-
-| Priority | Project | Career Relevance |
-|----------|---------|------------------|
-| 1 | Windows Failed Login Detection | SOC Analyst |
-| 2 | Active Directory Security Auditing | Security Analyst |
-| 3 | Vulnerability Scanning and Remediation | Vulnerability Management |
-| 4 | Firewall and Network Segmentation | Network Security |
-| 5 | Simulated Security Incident Investigation | Incident Response |
 
 ---
 
@@ -155,18 +81,18 @@ Based on my professional experience in Windows endpoint support, enterprise IT i
 
 | Lab | Difficulty | Status |
 |-----|------------|--------|
-| 01 - Network Reconnaissance | Beginner | ⬜ Planned |
-| 02 - Windows Login Detection | Beginner | ⬜ Planned |
-| 03 - AD Account Lockout Investigation | Beginner | ⬜ Planned |
-| 04 - Network Traffic Analysis | Beginner | ⬜ Planned |
-| 05 - Firewall Segmentation | Beginner | ⬜ Planned |
-| 06 - Vulnerability Management | Intermediate | ⬜ Planned |
-| 07 - PowerShell Detection | Intermediate | ⬜ Planned |
-| 08 - AD Security Auditing | Intermediate | ⬜ Planned |
-| 09 - DMZ Security Assessment | Intermediate | ⬜ Planned |
-| 10 - SSH Security | Intermediate | ⬜ Planned |
-| 11 - Endpoint Hardening | Intermediate | ⬜ Planned |
-| 12 - Incident Response | Intermediate | ⬜ Planned |
+| 01 - Network Reconnaissance | Beginner | 🔄 In Progress|
+| 02 - Windows Login Detection | Beginner | 🔄 In Progress |
+| 03 - AD Account Lockout Investigation | Beginner | 🔄 In Progress |
+| 04 - Network Traffic Analysis | Beginner | 🔄 In Progress |
+| 05 - Firewall Segmentation | Beginner | 🔄 In Progress |
+| 06 - Vulnerability Management | Intermediate | 🔄 In Progress |
+| 07 - PowerShell Detection | Intermediate | 🔄 In Progress |
+| 08 - AD Security Auditing | Intermediate | 🔄 In Progress |
+| 09 - DMZ Security Assessment | Intermediate | 🔄 In Progress |
+| 10 - SSH Security | Intermediate | 🔄 In Progress |
+| 11 - Endpoint Hardening | Intermediate | 🔄 In Progress |
+| 12 - Incident Response | Intermediate | 🔄 In Progress |
 
 ### Status Legend
 
@@ -230,8 +156,8 @@ Each completed cybersecurity lab will include:
 # 🛠️ Tools and Technologies
 
 ## Operating Systems
-- Windows 10/11
-- Windows Server
+- Windows 11
+- Windows Server 2025
 - Ubuntu Linux
 - Kali Linux
 
@@ -247,7 +173,7 @@ Each completed cybersecurity lab will include:
 - pfSense
 
 ## Vulnerability Assessment
-- Nessus Essentials
+- Nessus Essentials/OpenVAS
 - Nikto
 - Nmap
 
@@ -259,6 +185,7 @@ Each completed cybersecurity lab will include:
 ## Endpoint Security
 - Microsoft Defender
 - Windows Firewall
+- Wazuh XDR
 - Sysmon
 
 ## Linux Security
@@ -270,24 +197,6 @@ Each completed cybersecurity lab will include:
 - MITRE ATT&CK
 - NIST Cybersecurity Framework
 - CIS Controls
-
----
-
-# 🎯 Career Objectives
-
-My goal is to transition from enterprise IT support into a cybersecurity-focused role.
-
-Through this virtual cybersecurity lab, I am developing practical skills in:
-
-- Security Operations Center (SOC)
-- Security Monitoring
-- Threat Detection
-- Vulnerability Management
-- Network Security
-- Active Directory Security
-- Endpoint Security
-- Incident Response
-- Security Investigation and Reporting
 
 ---
 
@@ -331,10 +240,91 @@ This project combines skills developed throughout the previous scenarios, includ
 
 ---
 
+# 📂 GitHub Repository Structure
+
+The repository is organized into separate directories for each cybersecurity scenario.
+
+```text
+Lab_Environment_Overview/
+│
+├── README.md
+│
+├── 01-Network-Reconnaissance/
+│   ├── README.md
+│   ├── screenshots/
+│   └── findings.md
+│
+├── 02-Windows-Login-Detection/
+│   ├── README.md
+│   ├── screenshots/
+│   └── investigation.md
+│
+├── 03-AD-Account-Lockout/
+│   ├── README.md
+│   └── screenshots/
+│
+├── 04-Network-Traffic-Analysis/
+│   ├── README.md
+│   └── screenshots/
+│
+├── 05-Firewall-Segmentation/
+│   ├── README.md
+│   └── screenshots/
+│
+├── 06-Vulnerability-Management/
+│   ├── README.md
+│   └── remediation.md
+│
+├── 07-PowerShell-Detection/
+│   ├── README.md
+│   └── screenshots/
+│
+├── 08-AD-Security-Auditing/
+│   ├── README.md
+│   └── findings.md
+│
+├── 09-DMZ-Security/
+│   ├── README.md
+│   └── screenshots/
+│
+├── 10-SSH-Security/
+│   ├── README.md
+│   └── screenshots/
+│
+├── 11-Endpoint-Hardening/
+│   ├── README.md
+│   └── checklist.md
+│
+└── 12-Incident-Response/
+    ├── README.md
+    ├── screenshots/
+    └── incident-report.md
+```
+
+---
+
 # 📫 Connect With Me
 
-- **GitHub:** [Add GitHub Profile]
-- **LinkedIn:** [Add LinkedIn Profile]
+- **GitHub:** https://github.com/H20-Jenish
+- **LinkedIn:** www.linkedin.com/in/spatel275
+
+---
+
+# 🎯 Career Objectives
+
+My goal is to transition from enterprise IT support into a cybersecurity-focused role.
+
+Through this virtual cybersecurity lab, I am developing practical skills in:
+
+- Security Operations Center (SOC)
+- Security Monitoring
+- Threat Detection
+- Vulnerability Management
+- Network Security
+- Active Directory Security
+- Endpoint Security
+- Incident Response
+- Security Investigation and Reporting
 
 ---
 
@@ -346,4 +336,4 @@ Each completed scenario will include technical documentation, security findings,
 
 My objective is to demonstrate practical cybersecurity knowledge and build a professional portfolio supporting my transition into cybersecurity.
 
-**Thank you for visiting my cybersecurity lab portfolio!**
+**Thank you for visiting my cybersecurity lab repo!**
