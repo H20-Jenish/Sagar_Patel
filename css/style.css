@@ -560,7 +560,7 @@ p { color: var(--text-secondary); }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-2xl);
 }
 
 .project-card {
@@ -622,7 +622,7 @@ p { color: var(--text-secondary); }
 .project-link { display: inline-flex; align-items: center; gap: var(--spacing-xs); font-weight: 500; color: var(--accent-primary); font-size: 0.9375rem; transition: gap 0.2s ease; }
 .project-link:hover { gap: var(--spacing-sm); }
 
-.view-all-wrapper { text-align: center; margin-bottom: var(--spacing-xl); }
+.view-all-wrapper { text-align: center; margin-bottom: var(--spacing-sm); }
 
 .view-all {
   display: inline-block;
@@ -634,7 +634,7 @@ p { color: var(--text-secondary); }
 .view-all:hover { color: var(--accent-primary); }
 
 /* ---------- Contact Section ---------- */
-.contact { background: var(--bg-primary); padding-bottom: clamp(60px, 8vw, 120px); }
+.contact { background: var(--bg-primary); padding-bottom: clamp(60px, 8vw, 120px); 
   font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
