@@ -21,11 +21,13 @@ This environment is architected based on the **[Mini-lab](https://github.com/H20
 ### 📋 Topology Components & IP Ranges
 | Component | Role / Zone | IP Address | Subnet |
 |-----------|-------------|------------|--------|
-| Kali Linux | Attacker / Pentest Station | `192.168.50.11` | `192.168.50.0/24` (Attacker Network) |
-| IIS Server | Web Server / DMZ | `192.168.130.11` | `192.168.130.0/24` (DMZ) |
-| AD_SRV | Domain Controller / Admin Zone | `192.168.20.11` | `192.168.20.0/24` (Admin/Internal) |
-| SOC-WZH | Security Operations Workstation | `192.168.130.x` | `192.168.130.0/24` (SOC/Mgmt) |
-| fw.rudrait.arc | Firewall / Gateway | N/A | Segments: DMZ, ADMIN, SOC |
+| Kali Linux | Attacker / Pentest Station | External IP | External IP (Attacker Network) |
+| IIS Server | Web Server / DMZ | `192.168.50.11` | `192.168.50.0/24` (DMZ_ZONE) |
+| VLPE Server | Vulnerable Web Server / DMZ | `192.168.50.101` | `192.168.50.0/24` (DMZ_ZONE) |
+| AD_SRV | Domain Controller / Admin Zone | `192.168.20.11` | `192.168.20.0/24` (AD_ZONE) |
+| AD_WRK | Domain Computer | `192.168.20.21` | `192.168.20.0/24` (AD_ZONE) |
+| SOC-WZH | Security Operations Workstation | `192.168.130.11` | `192.168.130.0/24` (SOC_ZONE) |
+| fw.rudrait.arc | Firewall / Gateway | N/A | Segments: DMZ, ADMIN, SOC Zones |
 
 > **Note:** All network segments are isolated within VMware Workstation Pro using NAT/Bridged configurations as defined in the [Mini-lab repository](https://github.com/H20-Jenish/Mini-lab).
 
