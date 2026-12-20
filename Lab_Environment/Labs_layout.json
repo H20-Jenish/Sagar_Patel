@@ -1,0 +1,285 @@
+{
+  "version": "32.8.8",
+  "pages": [
+    {
+      "id": "CSr1TGoY3oeNZdNjSjh-",
+      "name": "Page-1",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "jYQtR6mt5QPQzTve7OzQ-4",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "jYQtR6mt5QPQzTve7OzQ-2",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "jYQtR6mt5QPQzTve7OzQ-1",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-1",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-8",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "G2Y-Ml2rb_098FL9h9t2-2",
+          "type": "edge",
+          "parent": "1",
+          "source": "HpxuQbzt9Hqx6tcCEuPy-17",
+          "target": "ukaM5coefw57cR5gku4--6"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-17",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-18",
+          "type": "edge",
+          "parent": "1",
+          "source": "HpxuQbzt9Hqx6tcCEuPy-6"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-19",
+          "type": "node",
+          "parent": "1",
+          "label": "Kali Linux",
+          "html": "<b>Kali Linux</b>"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-21",
+          "type": "node",
+          "parent": "1",
+          "label": "AD_WRK \n(IP: 192.168.20.21)",
+          "html": "<b>AD_WRK</b><b style=\"background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));\">&nbsp;</b><div><span style=\"background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));\">(</span>IP: 192.168.20.21)</div>"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-22",
+          "type": "node",
+          "parent": "1",
+          "label": "VLPE \n(IP: 192.168.50.101)",
+          "html": "<b>VLPE&nbsp;</b><div><b>(</b>IP: 192.168.50.101)</div>"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-24",
+          "type": "node",
+          "parent": "1",
+          "label": "fw.rudrait.arc",
+          "html": "<b><font style=\"color: rgb(255, 243, 239);\">fw.rudrait.arc</font></b>"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-25",
+          "type": "node",
+          "parent": "1",
+          "label": "ADMIN_ZONE",
+          "html": "<b><font style=\"font-size: 14px;\">ADMIN_ZONE</font></b>"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-26",
+          "type": "node",
+          "parent": "1",
+          "label": "DMZ_ZONE",
+          "html": "<b><font style=\"font-size: 14px;\">DMZ_ZONE</font></b>"
+        },
+        {
+          "id": "ukaM5coefw57cR5gku4--6",
+          "type": "node",
+          "parent": "1",
+          "label": "IIS Server 2K22 \n(IP: 192.168.50.11)",
+          "html": "<div><b>IIS Server 2K22&nbsp;</b></div><div>(<span style=\"text-align: center; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));\">IP: 192.168.50.11)</span></div>"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-4",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-6",
+          "type": "edge",
+          "parent": "1",
+          "source": "lpQzoT11mROl2btg2K28-4",
+          "target": "HpxuQbzt9Hqx6tcCEuPy-8"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-12",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-19",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-20",
+          "type": "edge",
+          "parent": "1",
+          "source": "HpxuQbzt9Hqx6tcCEuPy-1",
+          "target": "lpQzoT11mROl2btg2K28-19"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-24",
+          "type": "edge",
+          "parent": "1",
+          "source": "lpQzoT11mROl2btg2K28-19",
+          "target": "HpxuQbzt9Hqx6tcCEuPy-3"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-26",
+          "type": "node",
+          "parent": "1",
+          "label": "VMnet3",
+          "html": "<b>VMnet3</b>"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-30",
+          "type": "edge",
+          "parent": "1",
+          "source": "HpxuQbzt9Hqx6tcCEuPy-1",
+          "target": "lpQzoT11mROl2btg2K28-4"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-31",
+          "type": "edge",
+          "parent": "1",
+          "source": "lpQzoT11mROl2btg2K28-4",
+          "target": "HpxuQbzt9Hqx6tcCEuPy-17"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-32",
+          "type": "node",
+          "parent": "1",
+          "label": "NAT",
+          "html": "<b>NAT</b>"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-36",
+          "type": "node",
+          "parent": "1",
+          "label": "VM Environment (VMware Worksation Pro)",
+          "html": "<font style=\"\"><span style=\"font-weight: bold; font-size: 24px;\">VM Environment </span><font style=\"font-size: 10px;\">(VMware Worksation Pro)</font></font>"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-11",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-27",
+          "type": "node",
+          "parent": "1",
+          "label": "VMnet5",
+          "html": "<b>VMnet5</b>"
+        },
+        {
+          "id": "ukaM5coefw57cR5gku4--3",
+          "type": "node",
+          "parent": "1",
+          "label": "SOC_ZONE",
+          "html": "<b><font style=\"font-size: 14px;\">SOC_ZONE</font></b>"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-41",
+          "type": "edge",
+          "parent": "1",
+          "source": "lpQzoT11mROl2btg2K28-12",
+          "target": "HpxuQbzt9Hqx6tcCEuPy-1"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-43",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-44",
+          "type": "node",
+          "parent": "1",
+          "label": "AD_SRV \n(IP: 192.168.20.11)",
+          "html": "<b>AD_SRV</b><b style=\"background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));\">&nbsp;</b><div><span style=\"background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));\">(</span>IP: 192.168.20.11)</div>"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-45",
+          "type": "edge",
+          "parent": "1",
+          "source": "lpQzoT11mROl2btg2K28-43",
+          "target": "lpQzoT11mROl2btg2K28-12"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-22",
+          "type": "node",
+          "parent": "1",
+          "label": "VMnet2",
+          "html": "<b>VMnet2</b>"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-46",
+          "type": "edge",
+          "parent": "1",
+          "source": "HpxuQbzt9Hqx6tcCEuPy-5",
+          "target": "lpQzoT11mROl2btg2K28-12"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-5",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-6",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "lpQzoT11mROl2btg2K28-38",
+          "type": "edge",
+          "parent": "1",
+          "source": "lpQzoT11mROl2btg2K28-11",
+          "target": "HpxuQbzt9Hqx6tcCEuPy-1"
+        },
+        {
+          "id": "AppLsUo6Lc1LYTZvVB62-1",
+          "type": "node",
+          "parent": "1",
+          "label": "SOC-WZH\n(IP: 192.168.130.11)",
+          "html": "<b>SOC-WZH</b><div>(IP: 192.168.130.11)</div>"
+        },
+        {
+          "id": "AppLsUo6Lc1LYTZvVB62-2",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-3",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "HpxuQbzt9Hqx6tcCEuPy-28",
+          "type": "node",
+          "parent": "1",
+          "label": "WAN",
+          "html": "<b><font style=\"font-size: 14px;\">WAN</font></b>"
+        },
+        {
+          "id": "YtzEcoDwP3qAIW3jec8x-2",
+          "type": "edge",
+          "parent": "1",
+          "source": "AppLsUo6Lc1LYTZvVB62-2",
+          "target": "lpQzoT11mROl2btg2K28-11"
+        }
+      ]
+    }
+  ]
+}
