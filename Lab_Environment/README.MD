@@ -61,7 +61,7 @@ The primary objectives of this cybersecurity lab are to:
 | # | Lab Scenario | Technologies | Difficulty | Estimated Time |
 |---|--------------|--------------|------------|----------------|
 | 01 | [Network Reconnaissance and Service Discovery](01-Network-Reconnaissance/README.MD) | Kali Linux, Nmap | Beginner | 2–3 Hours |
-| 02 | [Windows Failed Login Detection](Lab_Environment\02-Windows-Login-Detection\README.MD) | Windows Server, Event Viewer, Wazuh | Beginner | 2–3 Hours |
+| 02 | [Windows Failed Login Detection](Lab_Environment/02-Windows-Login-Detection/README.MD) | Windows Server, Event Viewer, Wazuh | Beginner | 2–3 Hours |
 | 03 | [Active Directory Account Lockout Investigation](Lab_Environment\03-AD-Account-Lockout\README.MD) | Active Directory, PowerShell | Beginner | 3–4 Hours |
 | 04 | [Network Traffic Analysis](Lab_Environment\04-Network-Traffic-Analysis\README.MD) | Wireshark, tcpdump | Beginner | 2–3 Hours |
 | 05 | [Firewall Rule Testing and Network Segmentation](Lab_Environment\05-Firewall-Segmentation\README.MD) | pfSense, Nmap | Beginner | 3–4 Hours |
