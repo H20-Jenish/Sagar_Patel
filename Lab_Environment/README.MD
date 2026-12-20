@@ -60,18 +60,18 @@ The primary objectives of this cybersecurity lab are to:
 ## Lab Overview
 | # | Lab Scenario | Technologies | Difficulty | Estimated Time |
 |---|--------------|--------------|------------|----------------|
-| 01 | [Network Reconnaissance and Service Discovery](Lab_Environment\01-Network-Reconnaissance\README.MD) | Kali Linux, Nmap | Beginner | 2–3 Hours |
-| 02 | [Windows Failed Login Detection](Lab_Environment\02-Windows-Login-Detection\README.MD) | Windows Server, Event Viewer, Wazuh | Beginner | 2–3 Hours |
-| 03 | [Active Directory Account Lockout Investigation](Lab_Environment\03-AD-Account-Lockout\README.MD) | Active Directory, PowerShell | Beginner | 3–4 Hours |
-| 04 | [Network Traffic Analysis](Lab_Environment\04-Network-Traffic-Analysis\README.MD) | Wireshark, tcpdump | Beginner | 2–3 Hours |
-| 05 | [Firewall Rule Testing and Network Segmentation](Lab_Environment\05-Firewall-Segmentation\README.MD) | pfSense, Nmap | Beginner | 3–4 Hours |
-| 06 | [Vulnerability Scanning and Remediation](Lab_Environment/06-Vulnerability-Scanning/README.MD) | Nessus Essentials, Nmap | Intermediate | 4–6 Hours |
-| 07 | [Suspicious PowerShell Activity Detection](Lab_Environment\07-PowerShell-Detection\README.MD) | Sysmon, PowerShell, Wazuh | Intermediate | 3–5 Hours |
-| 08 | [Active Directory Security Auditing](Lab_Environment\08-AD-Security-Auditing\README.MD) | Active Directory, PowerShell, GPO | Intermediate | 4–5 Hours |
-| 09 | [DMZ Web Server Security Assessment](Lab_Environment\09-DMZ-Security\README.MD) | Kali Linux, Nmap, Nikto | Intermediate | 3–5 Hours |
-| 10 | [SSH Brute-Force Detection and Mitigation](Lab_Environment\10-SSH-Security\README.MD) | Ubuntu, Wazuh, Fail2ban | Intermediate | 3–4 Hours |
-| 11 | [Windows Endpoint Hardening and Validatio](Lab_Environment\11-Endpoint-Hardening\README.MD) | Microsoft Defender, GPO | Intermediate | 4–5 Hours |
-| 12 | [Simulated Security Incident Investigation](Lab_Environment\12-Incident-Response\README.MD) | Wazuh, Wireshark, Windows Logs | Intermediate | 4–6 Hours |
+| 01 | [Network Reconnaissance and Service Discovery](01-Network-Reconnaissance/README.MD) | Kali Linux, Nmap | Beginner | 2–3 Hours |
+| 02 | [Windows Failed Login Detection](02-Windows-Login-Detection/README.MD) | Windows Server, Event Viewer, Wazuh | Beginner | 2–3 Hours |
+| 03 | [Active Directory Account Lockout Investigation](03-AD-Account-Lockout/README.MD) | Active Directory, PowerShell | Beginner | 3–4 Hours |
+| 04 | [Network Traffic Analysis](04-Network-Traffic-Analysis/README.MD) | Wireshark, tcpdump | Beginner | 2–3 Hours |
+| 05 | [Firewall Rule Testing and Network Segmentation](05-Firewall-Segmentation/README.MD) | pfSense, Nmap | Beginner | 3–4 Hours |
+| 06 | [Vulnerability Scanning and Remediation](06-Vulnerability-Scanning/README.MD) | Nessus Essentials, Nmap | Intermediate | 4–6 Hours |
+| 07 | [Suspicious PowerShell Activity Detection](07-PowerShell-Detection/README.MD) | Sysmon, PowerShell, Wazuh | Intermediate | 3–5 Hours |
+| 08 | [Active Directory Security Auditing](08-AD-Security-Auditing/README.MD) | Active Directory, PowerShell, GPO | Intermediate | 4–5 Hours |
+| 09 | [DMZ Web Server Security Assessment](09-DMZ-Security/README.MD) | Kali Linux, Nmap, Nikto | Intermediate | 3–5 Hours |
+| 10 | [SSH Brute-Force Detection and Mitigation](10-SSH-Security/README.MD) | Ubuntu, Wazuh, Fail2ban | Intermediate | 3–4 Hours |
+| 11 | [Windows Endpoint Hardening and Validatio](11-Endpoint-Hardening/README.MD) | Microsoft Defender, GPO | Intermediate | 4–5 Hours |
+| 12 | [Simulated Security Incident Investigation](12-Incident-Response/README.MD) | Wazuh, Wireshark, Windows Logs | Intermediate | 4–6 Hours |
 
 *Estimated times assume the virtual infrastructure is already configured.*
 
